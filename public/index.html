@@ -56,9 +56,6 @@ a:hover{text-decoration-color:#fff}
   <h1 class="tw-title">Trail Notes</h1>
   <p class="tag tw-sub">Scout smarter.</p>
   <p class="lede tw-sub">A field notes app for scouting and mapping trails with extreme precision. Capture the details of each trail effortlessly by voice. Work remotely with no signal and sync your collected data when you&rsquo;re back online. Keep your data organized as you work. Automate your workflow to save hours of time sitting behind a screen, leaving you more time to explore or relax by the campfire.</p>
-  <div class="btns">
-    <a class="btn pri tw-start" href="https://jacobpaul710.github.io/trail-notes/">Open the app</a>
-  </div>
   <a class="down" href="#about">What it does &darr;</a>
 </header>
 
@@ -66,42 +63,59 @@ a:hover{text-decoration-color:#fff}
 .sec{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:72px 24px 0}
 .sec h2{margin:0 0 10px;color:#fff;font-size:clamp(26px,4vw,34px);line-height:1.15;font-weight:700;letter-spacing:-.02em;text-align:center}
 .sec>p.sub{margin:0 auto 38px;max-width:560px;text-align:center;color:#a1a1a6}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.car{width:100vw;margin-left:calc(50% - 50vw);position:relative}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;--gut:max(24px,calc((100vw - 880px)/2 + 24px));scroll-padding:0 var(--gut);padding:4px var(--gut) 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.track .card{flex:0 0 min(300px,78vw);scroll-snap-align:start}
+.arrows{display:flex;gap:12px;justify-content:center;margin:2px 0 6px}
+.arr{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(28,28,30,.72);color:#fff;font-size:20px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .12s ease,background .15s ease}
+.arr:hover{background:rgba(60,60,64,.8)}.arr:active{transform:scale(.94)}
+@media (hover:none){.arrows{display:none}}
+.sec .cta{margin-top:26px}
 .card{text-align:center;background:rgba(28,28,30,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px}
 .card h3{margin:0 0 8px;color:#fff;font-size:18px;font-weight:600;letter-spacing:-.01em}
 .card p{margin:0;color:#a1a1a6;font-size:16px}
-@media (max-width:640px){.lede{font-size:17px;text-wrap:pretty}.grid{grid-template-columns:1fr}.sec{padding-top:56px}}
+@media (max-width:640px){.lede{font-size:17px;text-wrap:pretty}.sec{padding-top:56px}}
 </style>
 <section class="sec" id="about">
   <h2 class="tw-sub">Built for the trail</h2>
   <p class="sub tw-sub">Everything a scout needs to log a trail, and nothing that gets in the way.</p>
-  <div class="grid">
+  <div class="car"><div class="track" id="track">
     <div class="card"><h3>Hands-free voice notes</h3><p>Answer the questions for each trail by voice. Your speech is turned into text on your own device, then translated into criteria answers, leaving your eyes and hands free for the trail.</p></div>
     <div class="card"><h3>Works with no signal</h3><p>All of your field data is stored on your device. Your data syncs from your device when you are back online.</p></div>
     <div class="card"><h3>Automates your workflow</h3><p>Finished trails and POIs are synced to your Drive, leaving nothing left for you to do.</p></div>
     <div class="card"><h3>Fewer rejected trails</h3><p>Protect the integrity of your data. Submit your trails with confidence, knowing your data has been protected.</p></div>
     <div class="card"><h3>Keep your data organized</h3><p>Folders to store trails, and folders to store location-specific trails and POIs, are created for you while you work. So you can focus on the fun stuff.</p></div>
     <div class="card"><h3>Made for the team</h3><p>A Hall of Scouts leaderboard, an optional Nearby map for socializing while in the field, and trip plans that help managers assign the best zone fit for you.</p></div>
-  </div>
+  </div></div>
+  <div class="arrows"><button class="arr" id="prev" type="button" aria-label="Previous">&lsaquo;</button><button class="arr" id="next" type="button" aria-label="Next">&rsaquo;</button></div>
+  <div class="btns cta"><a class="btn pri tw-start" href="https://jacobpaul710.github.io/trail-notes/">Open the app</a></div>
 </section>
 
 <style>
-.contact{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:72px 24px 0;text-align:center}
-.contact h2{margin:0 0 14px;color:#fff;font-size:clamp(24px,3.6vw,30px);font-weight:700;letter-spacing:-.02em}
-.contact p{margin:0 0 18px;color:#a1a1a6;font-size:16px}
-.mailrow{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;padding:8px 8px 8px 20px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(28,28,30,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+dialog.cd{width:min(380px,calc(100vw - 40px));padding:30px 26px 26px;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:rgba(28,28,30,.94);color:#fff;text-align:center;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+dialog.cd[open]{animation:pgin .22s ease-out}
+dialog.cd::backdrop{background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cd h2{margin:0 0 10px;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.cd p{margin:0 0 18px;color:#a1a1a6;font-size:16px}
+.cd .x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:#a1a1a6;font-size:22px;cursor:pointer}
+.mailrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
 .mailrow span{color:#fff;font-size:16px;-webkit-user-select:all;user-select:all}
-.copy{min-height:38px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:#f4f4f2;color:#0b0b0b;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:transform .12s ease}
+.copy{min-height:40px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:#f4f4f2;color:#0b0b0b;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:transform .12s ease}
 .copy:active{transform:scale(.97)}
 </style>
-<section class="contact" id="contact">
-  <h2 class="tw-sub">Contact</h2>
-  <p class="tw-sub">Questions, problems or ideas? Send us an email.</p>
+<dialog class="cd" id="cd" aria-labelledby="cdh">
+  <button class="x" id="cdx" type="button" aria-label="Close">&times;</button>
+  <h2 id="cdh">Contact</h2>
+  <p>Questions, problems or ideas? Send us an email.</p>
   <div class="mailrow"><span id="mail">support@scoutsmarter.app</span><button class="copy" id="copy" type="button">Copy</button></div>
-</section>
+</dialog>
 <script>
-(function () {
-  var btn = document.getElementById("copy"), txt = "support@scoutsmarter.app";
+document.addEventListener("DOMContentLoaded", function () {
+  var cd = document.getElementById("cd"), btn = document.getElementById("copy"), txt = "support@scoutsmarter.app";
+  document.getElementById("contact-open").addEventListener("click", function (e) { e.preventDefault(); if (cd.showModal) cd.showModal(); });
+  document.getElementById("cdx").addEventListener("click", function () { cd.close(); });
+  cd.addEventListener("click", function (e) { if (e.target === cd) cd.close(); });
   function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); }
   btn.addEventListener("click", function () {
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, fallback); } else fallback();
@@ -110,20 +124,24 @@ a:hover{text-decoration-color:#fff}
       catch (e) { btn.textContent = "Select and copy"; }
     }
   });
-})();
+  var tr = document.getElementById("track");
+  function step(d) { var c = tr.querySelector(".card"); tr.scrollBy({ left: d * (c.offsetWidth + 14), behavior: "smooth" }); }
+  document.getElementById("prev").addEventListener("click", function () { step(-1); });
+  document.getElementById("next").addEventListener("click", function () { step(1); });
+});
 </script>
 
 <style>
-.foot{position:relative;z-index:1;max-width:880px;margin:84px auto 0;padding:26px 24px 44px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center;font-size:14px;color:#8e8e93}
-.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+.foot{position:relative;z-index:1;max-width:880px;margin:84px auto 0;padding:26px 24px 44px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;font-size:14px;color:#8e8e93}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}.foot .tw-legal{white-space:nowrap}
 .foot a{color:#c7c7cc}
 </style>
 <footer class="foot">
-  <span class="tw-legal">&copy; 2026&ndash;2027 Scout Smarter LLC. All rights reserved.</span>
+  <span class="tw-legal">&copy; 2026&ndash;2027 Scout Smarter LLC</span>
   <nav>
     <a href="privacy.html">Privacy Policy</a>
     <a href="terms.html">Terms of Service</a>
-    <a href="#contact">Contact</a>
+    <a href="#contact" id="contact-open">Contact</a>
   </nav>
 </footer>
 <script>window.TN = window.TN || {};</script>
