@@ -28,7 +28,7 @@ a:hover{text-decoration-color:#fff}
 .hero img{width:150px;height:auto;display:block;margin-bottom:22px}
 .hero h1{margin:0;color:#fff;font-size:clamp(40px,7vw,64px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
 .tag{margin:16px 0 0;font-size:17px;font-weight:300;letter-spacing:.09em;color:#d2d2d7;text-shadow:0 0 10px rgba(255,255,255,.85),0 0 24px rgba(255,255,255,.55),0 0 40px rgba(255,255,255,.25)}
-.lede{max-width:520px;margin:26px auto 0;color:#a1a1a6;font-size:18px}
+.lede{max-width:560px;text-wrap:balance;margin:26px auto 0;color:#a1a1a6;font-size:18px}
 .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 30px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:.2px;text-decoration:none;transition:transform .12s ease,background-color .15s ease,border-color .15s ease}
 .btn:active{transform:scale(.98)}
@@ -57,8 +57,7 @@ a:hover{text-decoration-color:#fff}
 .card{background:rgba(28,28,30,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px}
 .card h3{margin:0 0 8px;color:#fff;font-size:18px;font-weight:600;letter-spacing:-.01em}
 .card p{margin:0;color:#a1a1a6;font-size:16px}
-.card.wide{grid-column:1/-1}
-@media (max-width:640px){.grid{grid-template-columns:1fr}.sec{padding-top:56px}}
+@media (max-width:640px){.lede{font-size:17px;text-wrap:pretty}.grid{grid-template-columns:1fr}.sec{padding-top:56px}}
 </style>
 <section class="sec" id="about">
   <h2 class="tw-sub">Built for the trail</h2>
@@ -67,8 +66,9 @@ a:hover{text-decoration-color:#fff}
     <div class="card"><h3>Voice notes, hands free</h3><p>Answer the questions for each trail out loud. Speech is turned into text on your own device, so recordings are never sent to a speech service.</p></div>
     <div class="card"><h3>Works with no signal</h3><p>Your trails, answers and recordings live on your phone. Nothing waits on a connection, and everything syncs when you are back online.</p></div>
     <div class="card"><h3>Automates your workflow</h3><p>Finished trails are filed to your Drive and your Trail List status updates on its own, so you never enter the same trail twice. Less time behind a screen, more time on the trail.</p></div>
+    <div class="card"><h3>Fewer rejected trails</h3><p>Protect the integrity of your data. Submit your trails with confidence, knowing your data has been protected.</p></div>
     <div class="card"><h3>Syncs to your own Google Drive</h3><p>Finished trails and photos are saved to a Trail Notes folder in your Drive, and the status of each trail is updated on your Trail List sheet.</p></div>
-    <div class="card wide"><h3>Made for the team</h3><p>A Hall of Scouts leaderboard, an optional Nearby map for socializing while on the trail, and trip plans that help managers assign the best zone fit for you.</p></div>
+    <div class="card"><h3>Made for the team</h3><p>A Hall of Scouts leaderboard, an optional Nearby map for socializing while on the trail, and trip plans that help managers assign the best zone fit for you.</p></div>
   </div>
 </section>
 
