@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail Notes | Scout smarter</title>
+<meta name="claude:search" content="Homepage for Trail Notes, a field-notes app for scouting and mapping trails. A dark, minimal page with a glass mountain logo, glowing topographic lines running behind the text, a short list of what the app does, a note on how it uses Google sign-in, Drive and Sheets, and links to the privacy policy and terms.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="topo-mask.css">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#000}
+body{margin:0;background:transparent;color:#c7c7cc;font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:#bdbdbd;opacity:.24;-webkit-mask-image:var(--topo-mask);mask-image:var(--topo-mask);-webkit-mask-size:max(1200px,100vmax);mask-size:max(1200px,100vmax)}
+.topo-glow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;color:#fff}
+.topo-glow svg{max-width:none}
+a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+a:hover{text-decoration-color:#fff}
+</style>
+</head>
+<body>
+<style>
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px 72px;position:relative;z-index:1}
+.hero img{width:150px;height:auto;display:block;margin-bottom:22px}
+.hero h1{margin:0;color:#fff;font-size:clamp(40px,7vw,64px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.tag{margin:16px 0 0;font-size:17px;font-weight:300;letter-spacing:.09em;color:#d2d2d7;text-shadow:0 0 10px rgba(255,255,255,.7),0 0 24px rgba(255,255,255,.4)}
+.lede{max-width:520px;margin:26px auto 0;color:#a1a1a6;font-size:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 30px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:.2px;text-decoration:none;transition:transform .12s ease,background-color .15s ease,border-color .15s ease}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:#f4f4f2;color:#0b0b0b;border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn.ghost:hover{border-color:#fff}
+.down{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#6e6e73;font-size:13px;letter-spacing:.08em;text-decoration:none}
+</style>
+<header class="hero">
+  <img src="logo-mark.svg" alt="Trail Notes logo">
+  <h1>Trail Notes</h1>
+  <p class="tag">Scout smarter.</p>
+  <p class="lede">A field-notes app for scouting and mapping trails. Capture each trail by voice, work with no signal, and sync when you are back online.</p>
+  <div class="btns">
+    <a class="btn pri" href="https://jacobpaul710.github.io/trail-notes/">Open the app</a>
+    <a class="btn ghost" href="privacy.html">Privacy Policy</a>
+  </div>
+  <a class="down" href="#about">What it does &darr;</a>
+</header>
+
+<style>
+.sec{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:72px 24px 0}
+.sec h2{margin:0 0 10px;color:#fff;font-size:clamp(26px,4vw,34px);line-height:1.15;font-weight:700;letter-spacing:-.02em;text-align:center}
+.sec>p.sub{margin:0 auto 38px;max-width:560px;text-align:center;color:#a1a1a6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:rgba(28,28,30,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px}
+.card h3{margin:0 0 8px;color:#fff;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.card p{margin:0;color:#a1a1a6;font-size:16px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.sec{padding-top:56px}}
+</style>
+<section class="sec" id="about">
+  <h2>Built for the trail</h2>
+  <p class="sub">Everything a scout needs to log a trail, and nothing that gets in the way.</p>
+  <div class="grid">
+    <div class="card"><h3>Voice notes, hands free</h3><p>Answer the questions for each trail out loud. Speech is turned into text on your own device, so recordings are never sent to a speech service.</p></div>
+    <div class="card"><h3>Works with no signal</h3><p>Your trails, answers and recordings live on your phone. Nothing waits on a connection, and everything syncs when you are back online.</p></div>
+    <div class="card"><h3>Syncs to your own Google Drive</h3><p>Finished trails and photos are saved to a Trail Notes folder in your Drive, and the status of each trail is updated on your Trail List sheet.</p></div>
+    <div class="card"><h3>Made for the team</h3><p>A Hall of Scouts leaderboard, an optional Nearby map, and trip plans that help managers assign zones.</p></div>
+  </div>
+</section>
+
+<style>
+.data{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:72px 24px 0;text-align:center}
+.data h2{margin:0 0 14px;color:#fff;font-size:clamp(24px,3.6vw,30px);font-weight:700;letter-spacing:-.02em}
+.data p{margin:0 0 14px;color:#a1a1a6;font-size:16px}
+.data p.fine{font-size:14px;color:#8e8e93}
+</style>
+<section class="data" id="google">
+  <h2>Your data and Google</h2>
+  <p>Trail Notes lets you sign in with Google. With your permission, it saves your completed trail notes and photos to your Google Drive and reads and updates the Trail List Google Sheet that you link. It does not sell your data or use it for advertising.</p>
+  <p class="fine">Trail Notes&rsquo; use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Read the full <a href="privacy.html">Privacy Policy</a>.</p>
+</section>
+
+<style>
+.foot{position:relative;z-index:1;max-width:880px;margin:84px auto 0;padding:26px 24px 44px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center;font-size:14px;color:#8e8e93}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+.foot a{color:#c7c7cc}
+</style>
+<footer class="foot">
+  <span>&copy; 2026&ndash;2027 Scout Smarter LLC. All rights reserved.</span>
+  <nav>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="mailto:support@scoutsmarter.app">Contact</a>
+  </nav>
+</footer>
+<script>window.TN = window.TN || {};</script>
+<script src="topoglow.js"></script>
+<script>
+// The same slow glowing lines as the app's welcome screen.
+(function () {
+  function go() { try { if (window.TN && TN.topoglow) TN.topoglow.attach(document.body, false); } catch (e) { /* the page works without it */ } }
+  if (document.readyState === "complete") go(); else window.addEventListener("load", go);
+})();
+</script>
+</body>
+</html>
