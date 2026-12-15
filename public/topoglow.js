@@ -108,7 +108,7 @@
     let d = "";
     for (const { r, pad, op } of items) {
       if (!r.width || !r.height) continue;
-      const x = Math.max(0, r.left - b.left - pad), y = Math.max(0, r.top - b.top - pad), w = r.width + 2 * pad, h = r.height + 2 * pad, rad = Math.min(h / 2, 22);
+      if (r.bottom < b.top - 40 || r.top > b.bottom + 40) continue; const x = r.left - b.left - pad, y = r.top - b.top - pad, w = r.width + 2 * pad, h = r.height + 2 * pad, rad = Math.min(h / 2, 22);
       const gr = Math.round(op * 255).toString(16).padStart(2, "0");
       d += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rad}" fill="#${gr}${gr}${gr}"/>`;
     }

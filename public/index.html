@@ -15,6 +15,9 @@ body{margin:0;background:transparent;color:#c7c7cc;font:17px/1.6 -apple-system,B
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:#bdbdbd;opacity:.24;-webkit-mask-image:var(--topo-mask);mask-image:var(--topo-mask);-webkit-mask-size:max(1200px,100vmax);mask-size:max(1200px,100vmax)}
 .topo-glow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;color:#fff}
 .topo-glow svg{max-width:none}
+@keyframes pgin{from{opacity:0}to{opacity:1}}
+body{animation:pgin .5s ease-out}
+@media (prefers-reduced-motion:reduce){body{animation:none}}
 a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
 a:hover{text-decoration-color:#fff}
 </style>
@@ -24,8 +27,9 @@ a:hover{text-decoration-color:#fff}
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px 72px;position:relative;z-index:1}
 .hero img{width:150px;height:auto;display:block;margin-bottom:22px}
 .hero h1{margin:0;color:#fff;font-size:clamp(40px,7vw,64px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
-.tag{margin:16px 0 0;font-size:17px;font-weight:300;letter-spacing:.09em;color:#d2d2d7;text-shadow:0 0 10px rgba(255,255,255,.7),0 0 24px rgba(255,255,255,.4)}
+.tag{margin:16px 0 0;font-size:17px;font-weight:300;letter-spacing:.09em;color:#d2d2d7;text-shadow:0 0 10px rgba(255,255,255,.85),0 0 24px rgba(255,255,255,.55),0 0 40px rgba(255,255,255,.25)}
 .lede{max-width:520px;margin:26px auto 0;color:#a1a1a6;font-size:18px}
+.lede2{margin-top:14px;color:#d2d2d7}
 .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 30px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:.2px;text-decoration:none;transition:transform .12s ease,background-color .15s ease,border-color .15s ease}
 .btn:active{transform:scale(.98)}
@@ -35,13 +39,14 @@ a:hover{text-decoration-color:#fff}
 .down{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#6e6e73;font-size:13px;letter-spacing:.08em;text-decoration:none}
 </style>
 <header class="hero">
-  <img src="logo-mark.svg" alt="Trail Notes logo">
-  <h1>Trail Notes</h1>
-  <p class="tag">Scout smarter.</p>
-  <p class="lede">A field-notes app for scouting and mapping trails. Capture each trail by voice, work with no signal, and sync when you are back online.</p>
+  <img class="tw-logo" src="logo-mark.svg" alt="Trail Notes logo">
+  <h1 class="tw-title">Trail Notes</h1>
+  <p class="tag tw-sub">Scout smarter.</p>
+  <p class="lede tw-sub">A field notes app for scouting and mapping trails. Capture each trail by voice. Work with no signal and sync when you&rsquo;re back online.</p>
+  <p class="lede lede2 tw-sub">Automating your workflow saves you hours of time behind the screen. More time to do trails. Or relax.</p>
   <div class="btns">
-    <a class="btn pri" href="https://jacobpaul710.github.io/trail-notes/">Open the app</a>
-    <a class="btn ghost" href="privacy.html">Privacy Policy</a>
+    <a class="btn pri tw-start" href="https://jacobpaul710.github.io/trail-notes/">Open the app</a>
+    <a class="btn ghost tw-start" href="privacy.html">Privacy Policy</a>
   </div>
   <a class="down" href="#about">What it does &darr;</a>
 </header>
@@ -54,16 +59,18 @@ a:hover{text-decoration-color:#fff}
 .card{background:rgba(28,28,30,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px}
 .card h3{margin:0 0 8px;color:#fff;font-size:18px;font-weight:600;letter-spacing:-.01em}
 .card p{margin:0;color:#a1a1a6;font-size:16px}
+.card.wide{grid-column:1/-1}
 @media (max-width:640px){.grid{grid-template-columns:1fr}.sec{padding-top:56px}}
 </style>
 <section class="sec" id="about">
-  <h2>Built for the trail</h2>
-  <p class="sub">Everything a scout needs to log a trail, and nothing that gets in the way.</p>
+  <h2 class="tw-sub">Built for the trail</h2>
+  <p class="sub tw-sub">Everything a scout needs to log a trail, and nothing that gets in the way.</p>
   <div class="grid">
     <div class="card"><h3>Voice notes, hands free</h3><p>Answer the questions for each trail out loud. Speech is turned into text on your own device, so recordings are never sent to a speech service.</p></div>
     <div class="card"><h3>Works with no signal</h3><p>Your trails, answers and recordings live on your phone. Nothing waits on a connection, and everything syncs when you are back online.</p></div>
+    <div class="card"><h3>Automates your workflow</h3><p>Finished trails are filed to your Drive and your Trail List status updates on its own, so you never enter the same trail twice. Less time behind a screen, more time on the trail.</p></div>
     <div class="card"><h3>Syncs to your own Google Drive</h3><p>Finished trails and photos are saved to a Trail Notes folder in your Drive, and the status of each trail is updated on your Trail List sheet.</p></div>
-    <div class="card"><h3>Made for the team</h3><p>A Hall of Scouts leaderboard, an optional Nearby map, and trip plans that help managers assign zones.</p></div>
+    <div class="card wide"><h3>Made for the team</h3><p>A Hall of Scouts leaderboard, an optional Nearby map, and trip plans that help managers assign zones.</p></div>
   </div>
 </section>
 
@@ -74,10 +81,38 @@ a:hover{text-decoration-color:#fff}
 .data p.fine{font-size:14px;color:#8e8e93}
 </style>
 <section class="data" id="google">
-  <h2>Your data and Google</h2>
+  <h2 class="tw-sub">Your data and Google</h2>
   <p>Trail Notes lets you sign in with Google. With your permission, it saves your completed trail notes and photos to your Google Drive and reads and updates the Trail List Google Sheet that you link. It does not sell your data or use it for advertising.</p>
   <p class="fine">Trail Notes&rsquo; use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Read the full <a href="privacy.html">Privacy Policy</a>.</p>
 </section>
+
+<style>
+.contact{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:72px 24px 0;text-align:center}
+.contact h2{margin:0 0 14px;color:#fff;font-size:clamp(24px,3.6vw,30px);font-weight:700;letter-spacing:-.02em}
+.contact p{margin:0 0 18px;color:#a1a1a6;font-size:16px}
+.mailrow{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;padding:8px 8px 8px 20px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(28,28,30,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.mailrow span{color:#fff;font-size:16px;-webkit-user-select:all;user-select:all}
+.copy{min-height:38px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:#f4f4f2;color:#0b0b0b;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:transform .12s ease}
+.copy:active{transform:scale(.97)}
+</style>
+<section class="contact" id="contact">
+  <h2 class="tw-sub">Contact</h2>
+  <p class="tw-sub">Questions, problems or ideas? Send us an email.</p>
+  <div class="mailrow"><span id="mail">support@scoutsmarter.app</span><button class="copy" id="copy" type="button">Copy</button></div>
+</section>
+<script>
+(function () {
+  var btn = document.getElementById("copy"), txt = "support@scoutsmarter.app";
+  function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); }
+  btn.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, fallback); } else fallback();
+    function fallback() {
+      try { var r = document.createRange(); r.selectNodeContents(document.getElementById("mail")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges(); done(); }
+      catch (e) { btn.textContent = "Select and copy"; }
+    }
+  });
+})();
+</script>
 
 <style>
 .foot{position:relative;z-index:1;max-width:880px;margin:84px auto 0;padding:26px 24px 44px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center;font-size:14px;color:#8e8e93}
@@ -85,11 +120,11 @@ a:hover{text-decoration-color:#fff}
 .foot a{color:#c7c7cc}
 </style>
 <footer class="foot">
-  <span>&copy; 2026&ndash;2027 Scout Smarter LLC. All rights reserved.</span>
+  <span class="tw-legal">&copy; 2026&ndash;2027 Scout Smarter LLC. All rights reserved.</span>
   <nav>
     <a href="privacy.html">Privacy Policy</a>
     <a href="terms.html">Terms of Service</a>
-    <a href="mailto:support@scoutsmarter.app">Contact</a>
+    <a href="#contact">Contact</a>
   </nav>
 </footer>
 <script>window.TN = window.TN || {};</script>
@@ -99,6 +134,7 @@ a:hover{text-decoration-color:#fff}
 (function () {
   function go() { try { if (window.TN && TN.topoglow) TN.topoglow.attach(document.body, false); } catch (e) { /* the page works without it */ } }
   if (document.readyState === "complete") go(); else window.addEventListener("load", go);
+  var t = 0; window.addEventListener("scroll", function () { if (t) return; t = requestAnimationFrame(function () { t = 0; try { TN.topoglow.dim(); } catch (e) {} }); }, { passive: true });
 })();
 </script>
 </body>
