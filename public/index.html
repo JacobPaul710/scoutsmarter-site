@@ -113,31 +113,57 @@ dialog.cd::backdrop{background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(6px)
 .mailrow span{color:#fff;font-size:16px;-webkit-user-select:all;user-select:all}
 .copy{min-height:40px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:#f4f4f2;color:#0b0b0b;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:transform .12s ease}
 .copy:active{transform:scale(.97)}
+.cd form{text-align:left}
+.cd .cf-sub{margin:0 0 14px;text-align:center}
+.cd label{display:block;margin:0 0 12px;color:#a1a1a6;font-size:13px;font-weight:500}
+.cd input[type=text],.cd input[type=email],.cd textarea{display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:11px 13px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px;resize:vertical}
+.cd input:focus,.cd textarea:focus{outline:none;border-color:rgba(255,255,255,.55)}
+.cd .cf-send{display:block;width:100%;margin-top:6px;padding:13px;border:0;border-radius:999px;background:#f5f5f7;color:#000;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.cd .cf-send:disabled{opacity:.6;cursor:default}
+.cd .cf-err{margin:0 0 10px;color:#ff8a80;font-size:14px;text-align:center}
+#cf-ok p{margin:6px 0 18px}
 </style>
 <dialog class="cd" id="cd" aria-labelledby="cdh">
   <button class="x" id="cdx" type="button" aria-label="Close">&times;</button>
   <h2 id="cdh">Contact</h2>
-  <p>Questions, problems or ideas? Send us an email.</p>
-  <div class="mailrow"><span id="mail">support@scoutsmarter.app</span><button class="copy" id="copy" type="button">Copy</button></div>
+  <form id="cf" novalidate>
+    <p class="cf-sub">Questions, problems or ideas? Send us a message and we'll reply by email.</p>
+    <label>Your name<input id="cf-name" type="text" maxlength="80" autocomplete="name" required></label>
+    <label>Your email<input id="cf-email" type="email" maxlength="120" autocomplete="email" required></label>
+    <label>Message<textarea id="cf-msg" rows="5" maxlength="2000" required></textarea></label>
+    <input id="cf-web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <p class="cf-err" id="cf-err" role="alert" hidden></p>
+    <button class="cf-send" id="cf-send" type="submit">Send</button>
+  </form>
+  <div id="cf-ok" hidden><p>Thanks! Your message is on its way. We'll reply to the email you gave us.</p><button class="cf-send" id="cf-done" type="button">Close</button></div>
 </dialog>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  var cd = document.getElementById("cd"), btn = document.getElementById("copy"), txt = "support@scoutsmarter.app";
-  document.getElementById("contact-open").addEventListener("click", function (e) { e.preventDefault(); if (cd.showModal) cd.showModal(); });
+  var cd = document.getElementById("cd"), cf = document.getElementById("cf"), ok = document.getElementById("cf-ok"), err = document.getElementById("cf-err"), send = document.getElementById("cf-send");
+  var URL_ = "https://script.google.com/macros/s/AKfycbxMRDwKhlGqGo_9KpD1XNHpjVzoH51o9RfqE_uqC4aL-wSt8VZcgO-5q9v50CTVJoGTkg/exec";
+  function reset() { cf.hidden = false; ok.hidden = true; err.hidden = true; send.disabled = false; send.textContent = "Send"; }
+  function open() { reset(); if (cd.showModal) cd.showModal(); }
+  document.getElementById("contact-open").addEventListener("click", function (e) { e.preventDefault(); open(); });
   document.getElementById("cdx").addEventListener("click", function () { cd.close(); });
+  document.getElementById("cf-done").addEventListener("click", function () { cd.close(); cf.reset(); });
   cd.addEventListener("click", function (e) { if (e.target === cd) cd.close(); });
-  function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); }
-  btn.addEventListener("click", function () {
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, fallback); } else fallback();
-    function fallback() {
-      try { var r = document.createRange(); r.selectNodeContents(document.getElementById("mail")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges(); done(); }
-      catch (e) { btn.textContent = "Select and copy"; }
-    }
+  function fail(t) { err.textContent = t; err.hidden = false; }
+  cf.addEventListener("submit", function (e) {
+    e.preventDefault(); err.hidden = true;
+    var name = document.getElementById("cf-name").value.trim(), email = document.getElementById("cf-email").value.trim(), msg = document.getElementById("cf-msg").value.trim();
+    if (document.getElementById("cf-web").value) { cf.hidden = true; ok.hidden = false; return; }   // a bot filled the hidden box: pretend it worked
+    if (!name) return fail("Please enter your name.");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Please enter a valid email so we can reply.");
+    if (msg.length < 5) return fail("Please write a message.");
+    if (!navigator.onLine) return fail("You look offline. Try again with a connection, or email support@scoutsmarter.app.");
+    var last = 0; try { last = +localStorage.getItem("cf-last") || 0; } catch (x) {}
+    if (Date.now() - last < 30000) return fail("Please wait a moment before sending another message.");
+    send.disabled = true; send.textContent = "Sending…";
+    var at = new Date().toISOString();
+    fetch(URL_, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ key: "", version: "website", context: { name: name, email: email, source: "scoutsmarter.app contact form" }, entries: [], report: { kind: "Website contact", description: "From: " + name + " <" + email + ">\n\n" + msg, at: at } }) })
+      .then(function () { try { localStorage.setItem("cf-last", String(Date.now())); } catch (x) {} cf.hidden = true; ok.hidden = false; })
+      .catch(function () { send.disabled = false; send.textContent = "Send"; fail("Couldn't send. Please email support@scoutsmarter.app instead."); });
   });
-  var tr = document.getElementById("track");
-  function step(d) { var c = tr.querySelector(".card"); tr.scrollBy({ left: d * (c.offsetWidth + 14), behavior: "smooth" }); }
-  document.getElementById("prev").addEventListener("click", function () { step(-1); });
-  document.getElementById("next").addEventListener("click", function () { step(1); });
 });
 </script>
 
